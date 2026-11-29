@@ -9,7 +9,7 @@ During the development process, I also leveraged AI tools to generate certain co
 which I then thoroughly customized and integrated to match my own design and requirements.
 
 ## Live Demo
-Check out the live site here: [fahad-al-fahim.github.io] (https://github.io)
+Check out the live site here: [fahad-al-fahim.github.io] (https://fahad-al-fahim.github.io)
 
 ## Features
 - **Responsive Design:** Built to work smoothly across desktop, tablet, and mobile devices.
