@@ -117,3 +117,43 @@ skillTabs.forEach((tab) => {
     targetGrid.classList.add("active");
   });
 });
+
+
+// Contact Form Submit (AJAX)
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    formStatus.classList.add("show");
+    formStatus.textContent = "Sending message...";
+    formStatus.style.color = "#00d2d3";
+
+    const formData = new FormData(contactForm);
+
+    fetch("https://web3forms.com", {
+      method: "POST",
+      body: formData,
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.success) {
+          formStatus.textContent = "Message sent successfully!";
+          formStatus.style.color = "#1dd1a1";
+          contactForm.reset();
+
+          setTimeout(() => {
+            formStatus.classList.remove("show");
+          }, 5000);
+        } else {
+          formStatus.textContent = "Something went wrong. Please try again.";
+          formStatus.style.color = "#ff6b6b";
+        }
+      })
+      .catch(() => {
+        formStatus.textContent = "Network error! Please try again.";
+        formStatus.style.color = "#ff6b6b";
+      });
+  });
+}
