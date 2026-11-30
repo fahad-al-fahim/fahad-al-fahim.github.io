@@ -62,8 +62,8 @@ document.addEventListener("DOMContentLoaded", () => {
 // TypeWriter
 const typewriterRoles = [
   "I am a Student.",
-  "I am a Web Designer.",
-  "I am a Frontend Developer.",
+  "Welcome to my portfolio.",
+  "Striving to be better every day.",
 ];
 
 const typewriterEl = document.getElementById("typewriter-text");

@@ -165,23 +165,8 @@ a {
 }
 
 .navbar-toggler,
-.mobile-actions,
 .nav-social-footer {
   display: none;
-}
-
-.mobile-actions {
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 28px;
-}
-
-.mobile-actions .btn-primary {
-  padding: 10px 20px;
-  text-align: center;
-  background-color: var(--accent-color);
-  border-color: var(--accent-color);
-  color: var(--bg-white);
 }
 
 .contact-btn {
@@ -496,7 +481,7 @@ a {
   }
 
   .highlight {
-    font-size: 2.4rem;
+    font-size: 3.5rem;
   }
 
   .typewriter-line {
@@ -532,6 +517,18 @@ a {
 }
 
 /* About Section */
+@media (max-width: 600px) {
+  .about-subtle-icons {
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 16px;
+  }
+
+  .about-subtle-icons .subtle-icon {
+    font-size: 1.05rem;
+  }
+}
+
 .about-section {
   padding: 90px 20px;
   background-color: var(--surface-light);
@@ -594,6 +591,10 @@ a {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
 }
 
+.about-proof .about-summary-secondary {
+  margin-top: 14px;
+}
+
 .about-summary {
   font-size: 1.02rem;
   line-height: 1.75;
@@ -601,39 +602,7 @@ a {
   margin-bottom: 24px;
   padding-bottom: 20px;
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-}
-
-.about-list {
-  list-style: none;
-}
-
-.about-list li {
-  font-size: 0.98rem;
-  line-height: 1.65;
-  color: #334155;
-  margin-bottom: 14px;
-  position: relative;
-  padding-left: 18px;
-}
-
-.about-list li:last-child {
-  margin-bottom: 0;
-}
-
-.about-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 8px;
-  width: 3px;
-  height: 14px;
-  border-radius: 2px;
-  background-color: var(--accent-color);
-}
-
-.about-list strong {
-  font-weight: 700;
-  color: var(--dark-color);
+  text-align: justify;
 }
 
 @media (max-width: 992px) {
@@ -696,8 +665,7 @@ a {
     text-align: left;
   }
 
-  .about-summary,
-  .about-list li {
+  .about-summary {
     font-size: 0.95rem;
   }
 }
@@ -1069,6 +1037,10 @@ a {
   color: var(--bg-white);
 }
 
+#tab-academic.active {
+  grid-template-columns: repeat(2, minmax(280px, 1fr));
+}
+
 /* Original Brand Colors for Skill Icons */
 .skill-card:has(.fa-html5) .skill-icon {
   color: #e34f26;
@@ -1224,6 +1196,39 @@ a {
   color: #ffffff;
 }
 
+.skill-card:has(.fa-people-group) .skill-icon {
+  color: #b45309;
+  background-color: rgba(180, 83, 9, 0.08);
+  border-color: rgba(180, 83, 9, 0.22);
+}
+.skill-card:has(.fa-people-group):hover .skill-icon {
+  background-color: #b45309;
+  border-color: #b45309;
+  color: #ffffff;
+}
+
+.skill-card:has(.fa-clock) .skill-icon {
+  color: #0369a1;
+  background-color: rgba(3, 105, 161, 0.08);
+  border-color: rgba(3, 105, 161, 0.22);
+}
+.skill-card:has(.fa-clock):hover .skill-icon {
+  background-color: #0369a1;
+  border-color: #0369a1;
+  color: #ffffff;
+}
+
+.skill-card:has(.fa-lightbulb) .skill-icon {
+  color: #047857;
+  background-color: rgba(4, 120, 87, 0.08);
+  border-color: rgba(4, 120, 87, 0.22);
+}
+.skill-card:has(.fa-lightbulb):hover .skill-icon {
+  background-color: #047857;
+  border-color: #047857;
+  color: #ffffff;
+}
+
 .skill-card h3 {
   font-size: 1.08rem;
   font-weight: 700;
@@ -1237,6 +1242,12 @@ a {
   line-height: 1.65;
   color: #64748b;
   letter-spacing: 0.2px;
+}
+
+@media (max-width: 768px) {
+  #tab-academic.active {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 600px) {
@@ -1256,6 +1267,10 @@ a {
   .skill-tab {
     padding: 8px 14px;
     font-size: 0.84rem;
+  }
+
+  #tab-academic.active {
+    grid-template-columns: 1fr;
   }
 }
 /* Skill Section Ends */
@@ -1281,6 +1296,46 @@ a {
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
   width: 100%;
+}
+
+.project-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #ef4444;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 32px;
+}
+
+.disclaimer-badge {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #fee2e2;
+  color: #dc2626;
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.disclaimer-copy {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #3f2323;
+}
+
+.disclaimer-copy strong {
+  color: #b91c1c;
 }
 
 .project-card {
@@ -1358,6 +1413,16 @@ a {
     padding: 60px 18px;
   }
 
+  .project-disclaimer {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .disclaimer-copy {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
   .projects-grid {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -1369,6 +1434,87 @@ a {
 
   .project-info {
     padding: 20px;
+  }
+}
+
+/* Interests Section */
+.interests-section {
+  padding: 86px 24px;
+  background-color: var(--surface-light);
+}
+
+.interests-section .container {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.interests-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.interest-card {
+  background-color: var(--surface-light);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  padding: 28px 24px;
+  text-align: left;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.interest-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(8, 189, 186, 0.35);
+  box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.08);
+}
+
+.interest-media {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 20px;
+}
+
+.interest-media img {
+  max-height: 100px;
+  width: auto;
+  max-width: 100%;
+  object-fit: fit;
+}
+
+.interest-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dark-color);
+  margin-bottom: 10px;
+}
+
+.interest-card p {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #475569;
+  text-align: justify;
+}
+
+@media (max-width: 900px) {
+  .interests-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .interests-section {
+    padding: 64px 16px;
+  }
+
+  .interest-card {
+    padding: 24px 20px;
   }
 }
 
